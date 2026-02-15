@@ -1,0 +1,76 @@
+<!-- Date-13/02/2026 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            margin: 0;
+        }
+        .container{
+            height: 150px;
+            width: 50%;
+            background-color: aquamarine;
+        }
+        .child{
+            height: 120px;
+            width: 40%;
+            background-color: cadetblue;
+        }
+        .box{
+            height: 90px;
+            width: 30%;
+            background-color: rgb(160, 60, 167);
+            cursor: pointer ;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="child">
+            <div class="box">
+                Hey i am a box!
+            </div>
+        </div>
+    </div>
+    <script>
+        //when we click on box then automatically we click 'child' and 'container' that is event bubling
+        document.querySelector(".container").addEventListener("click",(e)=>{
+            alert("container was clicked")
+        })
+        document.querySelector(".child").addEventListener("click",(e)=>{
+            alert("child was clicked")
+        })
+        document.querySelector(".box").addEventListener("click",(e)=>{
+            e.stopPropagation() //by using this progation stop
+            alert("box was clicked")
+        })
+
+        function random_color(){
+            let val1=Math.ceil(Math.random()*255)
+            let val2=Math.ceil(Math.random()*255)
+            let val3=Math.ceil(Math.random()*255)
+            return `rgb(${val1},${val2},${val3})`
+        }
+        setInterval(()=>{
+            document.querySelector(".child").style.background=random_color()
+        },1000) //1000 milliseconds-->means 1 sec, after each one sec this function call
+        
+        setTimeout(()=>{
+            document.querySelector(".container").style.background=random_color()
+        },3000) //3000 milliseconds-->means 3 sec, once call after 3 sec doesn't call repeatedly
+
+//The difference between 'setInterval' & 'setTimeout' is 'setInterval' is call repeatedly but 'setTimeout' is call only once after fix time
+
+        const x=setInterval(()=>{
+            console.log("hi this is a message") //by this function after each 1 sec there is message written in console & we stop it using clearInterval after 3 sec, that's why only 3 console with 'hi this is a message' is shown
+        },1000)
+
+        setTimeout(()=>{
+            clearInterval(x)
+        },3000)
+    </script>
+</body>
+</html>
